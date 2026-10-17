@@ -1,0 +1,74 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+.vscode-test/
+
+### Compiled Class Files & Build Artifacts ###
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.war
+*.ear
+*.jar
+
+### Log Files ###
+*.log
+logs/
+
+### Virtual Machine Crash Logs ###
+hs_err_pid*
+replay_pid*
+
+
+### OS Generated Files ###
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+### PDF & Document Processing Temporary Files ###
+# PDFBox / LibreOffice dönüştürme esnasında diske yazılan geçici dosyalar
+*.tmp
+*.temp
+/tmp/
+/temp/
+
+### Test & Sample Documents ###
+uploads/
+sample-files/
+*.pdf
+*.docx
+*.doc
