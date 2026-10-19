@@ -1,15 +1,11 @@
-package dto;
+package starter.dto;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import org.springframework.web.multipart.MultipartFile;
 
 @Data
-public class CompressRequestDTO {
-
-    @NotNull(message = "You must upload a pdf file.")
+public class FileRequestDTO {
+    @NotNull(message = "You must upload a file")
     private MultipartFile file;
-
-    private String qualityLevel = "MEDIUM";
-
 }

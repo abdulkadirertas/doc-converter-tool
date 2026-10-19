@@ -1,4 +1,4 @@
-package helper;
+package starter.helper;
 
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 
 @Component
-public class BuildFileResponse {
+public class DocumentResponseBuilder {
     public ResponseEntity<Resource> build(byte[] data, String filename, MediaType mediaType) {
         ByteArrayResource resource = new ByteArrayResource(data);
 

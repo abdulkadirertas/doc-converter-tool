@@ -1,4 +1,4 @@
-package dto;
+package starter.dto;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
