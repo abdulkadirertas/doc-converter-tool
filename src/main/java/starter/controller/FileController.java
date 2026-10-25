@@ -1,7 +1,6 @@
 package starter.controller;
 
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import starter.business.IDocumentService;
+
 import starter.business.impl.PdfCompressionService;
 import starter.business.impl.PdfMergeService;
 import starter.business.impl.PdfToWordService;
@@ -9,7 +8,6 @@ import starter.business.impl.WordToPdfService;
 import starter.dto.FileRequestDTO;
 import starter.dto.MergeRequestDTO;
 import starter.helper.DocumentResponseBuilder;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;

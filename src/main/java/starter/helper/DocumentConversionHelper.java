@@ -25,6 +25,9 @@ public class DocumentConversionHelper {
      * @param sourceFormat source (input) format of the file
      * @param outputFormat output format of the file
      * @return byte array of the output stream
+     * @throws RuntimeException
+     * 1- If an I/O error occurs while reading or writing the file stream
+     * 2- If an error occurs while LibreOffice is working
      */
     public byte[] convert(MultipartFile file, DocumentFormat sourceFormat, DocumentFormat outputFormat) {
         if (file == null || file.isEmpty()) {

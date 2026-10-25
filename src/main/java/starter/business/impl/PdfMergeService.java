@@ -24,6 +24,10 @@ public class PdfMergeService implements IDocumentService<MergeRequestDTO> {
      * Merges pdf files.
      * @param fileDTO dto object containing files
      * @return byte array of the output source
+     * @throws IllegalArgumentException
+     * 1- If the number of files uploaded is not valid
+     * 2- If the file is null or empty
+     * @throws RuntimeException If the merging process failed
      */
     public byte[] run(MergeRequestDTO fileDTO) {
         List<MultipartFile> files = fileDTO.getFiles();

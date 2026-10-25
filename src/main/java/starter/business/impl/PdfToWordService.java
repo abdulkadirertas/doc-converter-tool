@@ -14,6 +14,9 @@ public class PdfToWordService {
      * Converts pdf file into word file
      * @param fileDTO File dto object
      * @return byte array of the output source
+     * @throws RuntimeException
+     * 1- If python script failed
+     * 2- If the conversion failed
      */
     public byte[] run(FileRequestDTO fileDTO) {
         File tempPdf = null;

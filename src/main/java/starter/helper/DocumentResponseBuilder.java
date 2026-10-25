@@ -9,6 +9,15 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class DocumentResponseBuilder {
+
+    /**
+     * Builds a {@link ResponseEntity} to download the given data as a file attachment.
+     *
+     * @param data The byte content of the file
+     * @param filename The name of the file to be downloaded
+     * @param mediaType The media/MIME type of the file content
+     * @return A response entity containing the file resource and download headers
+     */
     public ResponseEntity<Resource> build(byte[] data, String filename, MediaType mediaType) {
         ByteArrayResource resource = new ByteArrayResource(data);
 
