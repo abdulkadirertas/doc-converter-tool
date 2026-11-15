@@ -1,0 +1,958 @@
+{
+  "info": {
+    "_postman_id": "b23ee53d-01c5-4070-b403-012febbacc30",
+    "name": "File Converter API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58579018",
+    "_collection_link": "https://go.postman.co/collection/58579018-b23ee53d-01c5-4070-b403-012febbacc30?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "PDF Compression",
+      "item": [
+        {
+          "name": "[200] Compress Valid PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\n\r\n"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "high_size.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/compress",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "compress"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Compress Empty PDF (0 KB)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "",
+                  "type": "file",
+                  "src": [
+                    "blank.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/compress",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "compress"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Compress Encrypted PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "encrypted.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/compress",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "compress"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Compress Corrupted / Fake PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "corrupted.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/compress",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "compress"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Compress Wrong File Extension",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "wrong_extension.txt"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/compress",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "compress"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PDF Merge",
+      "item": [
+        {
+          "name": "[200] Merge Valid PDFs (2 Files)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\n"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_1.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_with_image.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/merge",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "merge"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Merge Single PDF (Min Limit Error)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_1.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/merge",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "merge"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Merge 11 PDFs (Max Limit Error)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_1.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_2.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_3.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_4.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_5.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_6.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_7.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_8.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_9.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_10.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_11.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/merge",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "merge"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Merge with Empty File",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_1.pdf"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "blank.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/merge",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "merge"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Merge Wrong File Extension",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "wrong_extension.txt"
+                  ]
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": [
+                    "wrong_extension.txt"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/merge",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "merge"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PDF to Word",
+      "item": [
+        {
+          "name": "[200] Convert Valid PDF to DOCX",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\n"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "test_pdf_with_image.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/pdf-to-word",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "pdf-to-word"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Convert Empty File",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "blank.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/pdf-to-word",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "pdf-to-word"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Convert Encrypted PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\r\npm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "encrypted.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/pdf-to-word",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "pdf-to-word"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Convert Corrupted PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "corrupted.pdf"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/pdf-to-word",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "pdf-to-word"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Convert  Wrong File Extension",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "wrong_extension.txt"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/pdf-to-word",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "pdf-to-word"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Word to PDF",
+      "item": [
+        {
+          "name": "[200] Convert Valid DOCX to PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\n"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "word_test_file.docx"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/word-to-pdf",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "word-to-pdf"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Convert Empty File",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "blank.docx"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/word-to-pdf",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "word-to-pdf"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Convert Corrupted DOCX",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 415\", function () {\r\n    pm.response.to.have.status(415);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "corrupted.docx"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/word-to-pdf",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "word-to-pdf"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[400] Convert Wrong File Extension",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 415\", function () {\r\n    pm.response.to.have.status(415);\r\n});\r\n\r\npm.test(\"Response has error message\", function () {\r\n    var jsonData = pm.response.json();\r\n    pm.expect(jsonData.message).to.not.be.null;\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "wrong_extension.txt"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/rest/api/word-to-pdf",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "rest",
+                "api",
+                "word-to-pdf"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

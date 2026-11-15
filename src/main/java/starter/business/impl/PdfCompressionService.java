@@ -1,5 +1,6 @@
 package starter.business.impl;
 
+import org.apache.pdfbox.pdmodel.encryption.InvalidPasswordException;
 import starter.business.IDocumentService;
 import starter.dto.FileRequestDTO;
 import org.apache.pdfbox.Loader;
@@ -11,6 +12,9 @@ import org.apache.pdfbox.pdmodel.graphics.PDXObject;
 import org.apache.pdfbox.pdmodel.graphics.image.JPEGFactory;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 import org.springframework.stereotype.Service;
+import starter.exception.BaseException;
+import starter.exception.ErrorMessage;
+import starter.exception.MessageType;
 
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
@@ -23,27 +27,32 @@ public class PdfCompressionService implements IDocumentService<FileRequestDTO> {
      * Compresses the PDF file.
      * @param fileDTO File dto object
      * @return byte array of the output source
-     * @throws IllegalArgumentException If the file dto the file is null or empty
-     * @throws RuntimeException If the compression process failed
+     * @throws BaseException If the file dto the file is null or empty
+     * @throws BaseException If the compression process failed during saving the file
      */
     public byte[] run(FileRequestDTO fileDTO){
 
         if (fileDTO == null || fileDTO.getFile() == null || fileDTO.getFile().isEmpty()) {
-            throw new IllegalArgumentException("Compression requires a valid PDF file.");
+            throw new BaseException(new ErrorMessage(MessageType.FILE_IS_EMPTY, "PDF file cannot be null or empty."));
         }
 
         try(PDDocument document = Loader.loadPDF(fileDTO.getFile().getBytes());
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream()){
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
 
-            for(PDPage page: document.getPages()){
+            for (PDPage page : document.getPages()) {
                 //Compress the image with a default value
                 compressImagesOnPage(document, page, 0.5f);
             }
 
             document.save(outputStream);
             return outputStream.toByteArray();
+
+        }catch(InvalidPasswordException e){
+            //if the file is encrypted
+            throw new BaseException(new ErrorMessage(MessageType.PDF_IS_ENCRYPTED, e.getMessage()));
+
         }catch (IOException e){
-            throw new RuntimeException("ERROR occurred while saving the compressed file.", e);
+            throw new BaseException(new ErrorMessage(MessageType.PDF_CORRUPTED, null));
         }
     }
 
