@@ -39,7 +39,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/compress",
+              "raw": "http://localhost:8080/rest/api/pdf/compress",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -48,6 +48,7 @@
               "path": [
                 "rest",
                 "api",
+                "pdf",
                 "compress"
               ]
             }
@@ -83,7 +84,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/compress",
+              "raw": "http://localhost:8080/rest/api/pdf/compress",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -92,6 +93,7 @@
               "path": [
                 "rest",
                 "api",
+                "pdf",
                 "compress"
               ]
             }
@@ -127,7 +129,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/compress",
+              "raw": "http://localhost:8080/rest/api/pdf/compress",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -136,6 +138,7 @@
               "path": [
                 "rest",
                 "api",
+                "pdf",
                 "compress"
               ]
             }
@@ -171,7 +174,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/compress",
+              "raw": "http://localhost:8080/rest/api/pdf/compress",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -180,6 +183,7 @@
               "path": [
                 "rest",
                 "api",
+                "pdf",
                 "compress"
               ]
             }
@@ -215,7 +219,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/compress",
+              "raw": "http://localhost:8080/rest/api/pdf/compress",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -224,6 +228,7 @@
               "path": [
                 "rest",
                 "api",
+                "pdf",
                 "compress"
               ]
             }
@@ -271,7 +276,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/merge",
+              "raw": "http://localhost:8080/rest/api/pdf/merge",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -280,6 +285,7 @@
               "path": [
                 "rest",
                 "api",
+                "pdf",
                 "merge"
               ]
             }
@@ -315,7 +321,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/merge",
+              "raw": "http://localhost:8080/rest/api/pdf/merge",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -324,6 +330,7 @@
               "path": [
                 "rest",
                 "api",
+                "pdf",
                 "merge"
               ]
             }
@@ -429,7 +436,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/merge",
+              "raw": "http://localhost:8080/rest/api/pdf/merge",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -438,6 +445,7 @@
               "path": [
                 "rest",
                 "api",
+                "pdf",
                 "merge"
               ]
             }
@@ -480,7 +488,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/merge",
+              "raw": "http://localhost:8080/rest/api/pdf/merge",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -489,6 +497,7 @@
               "path": [
                 "rest",
                 "api",
+                "pdf",
                 "merge"
               ]
             }
@@ -531,7 +540,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/merge",
+              "raw": "http://localhost:8080/rest/api/pdf/merge",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -540,6 +549,7 @@
               "path": [
                 "rest",
                 "api",
+                "pdf",
                 "merge"
               ]
             }
@@ -580,7 +590,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/pdf-to-word",
+              "raw": "http://localhost:8080/rest/api/convert/pdf-to-word",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -589,6 +599,7 @@
               "path": [
                 "rest",
                 "api",
+                "convert",
                 "pdf-to-word"
               ]
             }
@@ -624,7 +635,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/pdf-to-word",
+              "raw": "http://localhost:8080/rest/api/convert/pdf-to-word",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -633,6 +644,7 @@
               "path": [
                 "rest",
                 "api",
+                "convert",
                 "pdf-to-word"
               ]
             }
@@ -668,7 +680,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/pdf-to-word",
+              "raw": "http://localhost:8080/rest/api/convert/pdf-to-word",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -677,6 +689,7 @@
               "path": [
                 "rest",
                 "api",
+                "convert",
                 "pdf-to-word"
               ]
             }
@@ -712,7 +725,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/pdf-to-word",
+              "raw": "http://localhost:8080/rest/api/convert/pdf-to-word",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -721,6 +734,7 @@
               "path": [
                 "rest",
                 "api",
+                "convert",
                 "pdf-to-word"
               ]
             }
@@ -756,7 +770,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/pdf-to-word",
+              "raw": "http://localhost:8080/rest/api/convert/pdf-to-word",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -765,6 +779,7 @@
               "path": [
                 "rest",
                 "api",
+                "convert",
                 "pdf-to-word"
               ]
             }
@@ -805,7 +820,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/word-to-pdf",
+              "raw": "http://localhost:8080/rest/api/convert/word-to-pdf",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -814,6 +829,7 @@
               "path": [
                 "rest",
                 "api",
+                "convert",
                 "word-to-pdf"
               ]
             }
@@ -849,7 +865,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/word-to-pdf",
+              "raw": "http://localhost:8080/rest/api/convert/word-to-pdf",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -858,6 +874,7 @@
               "path": [
                 "rest",
                 "api",
+                "convert",
                 "word-to-pdf"
               ]
             }
@@ -893,7 +910,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/word-to-pdf",
+              "raw": "http://localhost:8080/rest/api/convert/word-to-pdf",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -902,6 +919,7 @@
               "path": [
                 "rest",
                 "api",
+                "convert",
                 "word-to-pdf"
               ]
             }
@@ -937,7 +955,7 @@
               ]
             },
             "url": {
-              "raw": "http://localhost:8080/rest/api/word-to-pdf",
+              "raw": "http://localhost:8080/rest/api/convert/word-to-pdf",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -946,6 +964,7 @@
               "path": [
                 "rest",
                 "api",
+                "convert",
                 "word-to-pdf"
               ]
             }

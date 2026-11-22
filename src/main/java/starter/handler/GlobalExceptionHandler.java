@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import starter.dto.ExceptionResponseDTO;
 import starter.exception.BaseException;
 import starter.exception.MessageType;
@@ -94,6 +95,20 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(createApiError("An unexpected error occurred: " + exception.getMessage(), request, HttpStatus.INTERNAL_SERVER_ERROR));
+    }
+
+
+    /**
+     * Handles size exceeded exception
+     * @param exception the exception instance
+     * @param request the current web request details
+     * @return a ResponseEntity containing the error response with HTTP status 400
+     */
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ExceptionResponseDTO<String>> handleMaxSizeException(MaxUploadSizeExceededException exception, WebRequest request) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(createApiError("Uploaded file exceeds the maximum allowed size. " + exception.getMessage(), request, HttpStatus.BAD_REQUEST ));
     }
 }
 

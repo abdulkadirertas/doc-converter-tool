@@ -56,17 +56,6 @@
 			<version>5.3.0</version>
 		</dependency>
 
-		<!-- Word to PDF -->
-		<dependency>
-			<groupId>org.jodconverter</groupId>
-			<artifactId>jodconverter-spring-boot-starter</artifactId>
-			<version>4.4.8</version>
-		</dependency>
-		<dependency>
-			<groupId>org.jodconverter</groupId>
-			<artifactId>jodconverter-local</artifactId>
-			<version>4.4.8</version>
-		</dependency>
 
 		<dependency>
 			<groupId>org.projectlombok</groupId>

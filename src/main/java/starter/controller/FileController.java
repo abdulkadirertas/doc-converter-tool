@@ -43,26 +43,26 @@ public class FileController {
     }
 
 
-    @PostMapping(value = "/word-to-pdf", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/convert/word-to-pdf", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<org.springframework.core.io.Resource> wordToPdf(@ModelAttribute FileRequestDTO request){
         byte[] convertedBytes = wordToPdfService.run(request);
         return responseBuilder.build(convertedBytes, "converted.pdf", MediaType.APPLICATION_PDF);
     }
 
-    @PostMapping(value = "/pdf-to-word", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/convert/pdf-to-word", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<org.springframework.core.io.Resource> pdfToWord(@ModelAttribute FileRequestDTO request){
         byte[] convertedBytes = pdfToWordService.run(request);
         return responseBuilder.build(convertedBytes, "converted.docx",
                 MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.wordprocessingml.document"));
     }
 
-    @PostMapping(value = "/merge", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/pdf/merge", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<org.springframework.core.io.Resource> mergePdfs(@ModelAttribute MergeRequestDTO request){
         byte[] convertedBytes = pdfMergeService.run(request);
         return responseBuilder.build(convertedBytes, "merged.pdf", MediaType.APPLICATION_PDF);
     }
 
-    @PostMapping(value = "/compress", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/pdf/compress", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Resource> compressPdf(@ModelAttribute FileRequestDTO request){
 
         byte[] convertedBytes = pdfCompressionService.run(request);

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF & Document Toolkit</title>
+    <link rel="icon" type="image/svg+xml" href="paperclip-solid-full.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Document Toolkit</h1>
+        <p>Fast, secure PDF conversion, compression, and merging</p>
+    </header>
+
+    <!-- Transaction selection -->
+    <nav class="tabs">
+        <button class="tab-btn active" data-mode="pdf-to-word">PDF to Word</button>
+        <button class="tab-btn" data-mode="word-to-pdf">Word to PDF</button>
+        <button class="tab-btn" data-mode="compress">Compress PDF</button>
+        <button class="tab-btn" data-mode="merge">Merge PDFs</button>
+    </nav>
+
+
+    <main class="card">
+        <div class="mode-info">
+            <h2 id="mode-title">PDF to Word</h2>
+            <p id="mode-desc">Convert a PDF document into an editable .docx file.</p>
+        </div>
+
+        <!-- Drag & Drop -->
+        <div id="drop-zone" class="drop-zone">
+            <input type="file" id="file-input" hidden>
+            <div class="drop-content">
+                <span class="upload-icon">📄</span>
+                <p><strong>Click to select</strong> or drag and drop your file(s) here</p>
+                <span id="file-hint" class="hint">Supported: .pdf (Max 200MB)</span>
+            </div>
+        </div>
+
+        <!-- Selected files list -->
+        <ul id="file-list" class="file-list"></ul>
+
+        <!-- Error box -->
+        <div id="alert-box" class="alert hidden"></div>
+
+        <!-- Action button -->
+        <button id="submit-btn" class="primary-btn" disabled>Convert to Word</button>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

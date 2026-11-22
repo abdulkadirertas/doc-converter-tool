@@ -13,7 +13,6 @@ import org.springframework.web.multipart.MultipartFile;
 import starter.exception.BaseException;
 import starter.exception.ErrorMessage;
 import starter.exception.MessageType;
-
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
